@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Notes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+        body.dark { background: #0f172a; color: #e2e8f0; }
+        body.dark .surface { background: #1e293b; border-color: #334155; }
+        body.dark .subtle-bg { background: #0f172a; border-color: #334155; color: #cbd5e1; }
+        body.dark input { background: #0f172a; border-color: #475569; color: #f1f5f9; }
+        body.dark .msg-other { background: #334155; color: #f8fafc; }
+    </style>
+</head>
+<body class="bg-[#f4f6f9] text-[#0f172a] min-h-screen flex items-center justify-center p-3 sm:p-6">
+    <div class="surface w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col max-h-[92vh]">
+        <!-- Top Bar -->
+        <header class="px-4 py-3 bg-[#172130] text-white flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-comments text-sm"></i>
+                </span>
+                <div class="min-w-0">
+                    <h1 class="text-sm font-extrabold truncate">Private Chat</h1>
+                    <p class="text-[10px] text-slate-300 flex items-center gap-1.5">
+                        <span id="status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        <span id="status-text">Auto-clears in 5 min</span>
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="mute-btn" type="button" title="Mute / Unmute" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-xs flex items-center justify-center">
+                    <i id="mute-icon" class="fa-solid fa-bell"></i>
+                </button>
+                <button id="dark-btn" type="button" title="Dark / Light" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-xs flex items-center justify-center">
+                    <i id="dark-icon" class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Error / Invalid Link View -->
+        <div id="invalid-view" class="hidden p-8 text-center space-y-3">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+                <i class="fa-solid fa-link-slash text-lg"></i>
+            </div>
+            <h2 class="text-base font-extrabold">Link Expired or Invalid</h2>
+            <p class="text-xs text-slate-500">Ask the admin for the latest secret link.</p>
+        </div>
+
+        <!-- Nickname Gate View (No localStorage — resets every tab close/refresh) -->
+        <div id="nick-view" class="p-6 space-y-4">
+            <div class="text-center space-y-1">
+                <p class="text-sm font-bold">Enter your nickname to join</p>
+                <p class="text-[11px] text-slate-500">Messages disappear after 5 minutes and clear automatically when you close this tab.</p>
+            </div>
+            <form id="nick-form" class="space-y-3">
+                <input type="text" id="nick-input" maxlength="24" required autocomplete="off" placeholder="Your nickname (e.g. Rafi)"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-emerald-500">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold transition-colors">
+                    Join Chat
+                </button>
+            </form>
+        </div>
+
+        <!-- Chat Room View -->
+        <div id="chat-view" class="hidden flex-1 flex flex-col min-h-0">
+            <div class="subtle-bg px-4 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-[11px]">
+                <span>Joined as <strong id="me-label">—</strong></span>
+                <span class="inline-flex items-center gap-1 text-emerald-600 font-bold">
+                    <i class="fa-regular fa-clock"></i><span>5m Ephemeral</span>
+                </span>
+            </div>
+
+            <div id="messages-box" class="flex-1 overflow-y-auto p-4 space-y-2.5 min-h-[300px] max-h-[58vh]">
+                <p class="text-center text-xs text-slate-400 py-8">No active messages. Messages auto-delete after 5 minutes.</p>
+            </div>
+
+            <form id="send-form" class="p-3 border-t border-slate-200 flex items-center gap-2">
+                <input type="text" id="msg-input" maxlength="600" autocomplete="off" placeholder="Type a message..."
+                    class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-500">
+                <button type="submit" id="send-btn" class="px-4 py-2.5 rounded-xl bg-[#165ef0] hover:bg-[#0f4fd4] text-white text-sm font-bold shrink-0">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+        const SUPABASE_URL = "https://cimrutvhayhjmhkiwftr.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_tpasSIf97swlpY_6BdC64A_jC40okay";
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+            auth: { persistSession: false, autoRefreshToken: false }
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        const roomCode = (params.get('room') || '').trim();
+        let myNick = '';
+        let muted = false;
+        let lastSeenCount = 0;
+        let pollTimer = null;
+
+        const invalidView = document.getElementById('invalid-view');
+        const nickView = document.getElementById('nick-view');
+        const chatView = document.getElementById('chat-view');
+        const msgBox = document.getElementById('messages-box');
+        const statusDot = document.getElementById('status-dot');
+        const statusText = document.getElementById('status-text');
+
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        function chime() {
+            if (muted) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const o = ctx.createOscillator();
+                const g = ctx.createGain();
+                o.type = 'sine'; o.frequency.value = 660;
+                g.gain.setValueAtTime(0.06, ctx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+                o.connect(g); g.connect(ctx.destination);
+                o.start(); o.stop(ctx.currentTime + 0.17);
+            } catch (_) {}
+        }
+
+        function formatRemaining(createdAt) {
+            const leftMs = 5 * 60 * 1000 - (Date.now() - new Date(createdAt).getTime());
+            if (leftMs <= 0) return null;
+            const s = Math.ceil(leftMs / 1000);
+            const m = Math.floor(s / 60);
+            const r = s % 60;
+            return `${m}:${String(r).padStart(2, '0')}`;
+        }
+
+        function showInvalid() {
+            if (pollTimer) clearInterval(pollTimer);
+            nickView.classList.add('hidden');
+            chatView.classList.add('hidden');
+            invalidView.classList.remove('hidden');
+            statusDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+            statusText.textContent = 'Expired link';
+        }
+
+        function renderMessages(list) {
+            const active = (list || []).filter(m => formatRemaining(m.created_at) !== null);
+            if (!active.length) {
+                msgBox.innerHTML = '<p class="text-center text-xs text-slate-400 py-8">No active messages. Messages auto-delete after 5 minutes.</p>';
+                return;
+            }
+            const atBottom = msgBox.scrollHeight - msgBox.scrollTop - msgBox.clientHeight < 60;
+            msgBox.innerHTML = active.map(m => {
+                const isMe = m.sender_role !== 'admin' && m.nickname === myNick;
+                const isAdmin = m.sender_role === 'admin';
+                const left = formatRemaining(m.created_at);
+                return `
+                    <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+                        <div class="flex items-center gap-1.5 text-[10px] text-slate-400 mb-0.5 px-1">
+                            <span class="font-bold ${isAdmin ? 'text-indigo-600' : ''}">${isAdmin ? 'Admin • ' : ''}${esc(m.nickname)}</span>
+                            <span>${left}</span>
+                        </div>
+                        <div class="max-w-[85%] px-3 py-2 rounded-2xl text-xs sm:text-sm break-words ${isMe ? 'bg-[#165ef0] text-white rounded-br-sm' : (isAdmin ? 'bg-indigo-600 text-white rounded-bl-sm' : 'msg-other bg-slate-100 text-slate-900 rounded-bl-sm')}">${esc(m.message)}</div>
+                    </div>`;
+            }).join('');
+            if (atBottom) msgBox.scrollTop = msgBox.scrollHeight;
+        }
+
+        let currentMsgs = [];
+        async function fetchMessages() {
+            if (!roomCode) return showInvalid();
+            const { data, error } = await supabase.rpc('guest_chat_fetch', { p_room: roomCode });
+            if (error) {
+                if ((error.message || '').toLowerCase().includes('invalid')) showInvalid();
+                return;
+            }
+            statusDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+            statusText.textContent = 'Connected • 5m auto-clear';
+            const next = data || [];
+            if (next.length > lastSeenCount && lastSeenCount > 0) {
+                const newest = next[next.length - 1];
+                if (newest && (newest.sender_role === 'admin' || newest.nickname !== myNick)) chime();
+            }
+            lastSeenCount = next.length;
+            currentMsgs = next;
+            renderMessages(currentMsgs);
+        }
+
+        document.getElementById('mute-btn').addEventListener('click', () => {
+            muted = !muted;
+            document.getElementById('mute-icon').className = muted ? 'fa-solid fa-bell-slash text-rose-400' : 'fa-solid fa-bell';
+        });
+        document.getElementById('dark-btn').addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            document.getElementById('dark-icon').className = document.body.classList.contains('dark') ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon';
+        });
+
+        if (!roomCode) {
+            showInvalid();
+        }
+
+        document.getElementById('nick-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = document.getElementById('nick-input').value.trim();
+            if (!val) return;
+            myNick = val;
+            document.getElementById('me-label').textContent = myNick;
+            nickView.classList.add('hidden');
+            chatView.classList.remove('hidden');
+            chatView.classList.add('flex');
+            fetchMessages();
+            pollTimer = setInterval(fetchMessages, 3000);
+            setInterval(() => renderMessages(currentMsgs), 1000);
+        });
+
+        document.getElementById('send-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const inp = document.getElementById('msg-input');
+            const text = inp.value.trim();
+            if (!text || !myNick) return;
+            const btn = document.getElementById('send-btn');
+            btn.disabled = true;
+            const { error } = await supabase.rpc('guest_chat_send', {
+                p_room: roomCode,
+                p_nickname: myNick,
+                p_message: text,
+                p_role: 'guest'
+            });
+            btn.disabled = false;
+            if (error) {
+                if ((error.message || '').toLowerCase().includes('invalid')) showInvalid();
+                return;
+            }
+            inp.value = '';
+            fetchMessages();
+        });
+
+        // Explicitly clear in-memory messages on tab unload
+        window.addEventListener('beforeunload', () => {
+            currentMsgs = [];
+            msgBox.innerHTML = '';
+        });
+    </script>
+</body>
+</html>

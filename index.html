@@ -187,6 +187,158 @@
             50% { transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.55); }
         }
         .free-month-badge-pop { animation: freeMonthPulse 2.2s ease-in-out infinite; }
+
+        /* ==================== V4 MINIMAL LEFT SIDEBAR LAYOUT ==================== */
+        body { background-color: #f4f6f9 !important; }
+        body.dark-theme { background-color: #0b1220 !important; color: #e2e8f0; }
+
+        #portal-shell { display: flex; min-height: 100vh; width: 100%; }
+        #portal-sidebar {
+            width: 236px;
+            background: #172130;
+            color: #cbd5e1;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            transition: width 0.2s ease, transform 0.22s ease;
+            position: fixed;
+            top: 0; left: 0; bottom: 0;
+            z-index: 45;
+            overflow-y: auto;
+            border-right: 1px solid rgba(255,255,255,0.06);
+        }
+        #portal-content-wrap {
+            flex: 1;
+            min-width: 0;
+            margin-left: 236px;
+            transition: margin-left 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        body.sidebar-collapsed #portal-sidebar { width: 68px; }
+        body.sidebar-collapsed #portal-content-wrap { margin-left: 68px; }
+        body.sidebar-collapsed #portal-sidebar .sb-label,
+        body.sidebar-collapsed #portal-sidebar .sb-brand-text,
+        body.sidebar-collapsed #portal-sidebar .sb-section-title,
+        body.sidebar-collapsed #nav-chat-unread-badge { display: none !important; }
+        body.sidebar-collapsed #portal-sidebar .nav-tab { justify-content: center; padding-left: 0; padding-right: 0; }
+
+        #portal-sidebar .nav-tab {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.62rem 0.9rem;
+            border-radius: 0.6rem;
+            font-size: 0.81rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            background: transparent;
+            text-align: left;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        #portal-sidebar .nav-tab:hover { background: rgba(255,255,255,0.07); color: #ffffff; }
+        #portal-sidebar .nav-tab.active { background: #1e3a5f; color: #38bdf8; box-shadow: inset 3px 0 0 #38bdf8; }
+        #portal-sidebar .nav-tab i { width: 1.1rem; text-align: center; font-size: 0.88rem; color: #94a3b8; }
+        #portal-sidebar .nav-tab.active i { color: #38bdf8; }
+
+        #portal-sidebar-backdrop { display: none; }
+        @media (max-width: 1023px) {
+            #portal-sidebar { transform: translateX(-100%); width: 248px !important; }
+            #portal-content-wrap { margin-left: 0 !important; }
+            body.sidebar-mobile-open #portal-sidebar { transform: translateX(0); }
+            body.sidebar-mobile-open #portal-sidebar-backdrop { display: block; }
+        }
+
+        #portal-topbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            height: 58px;
+            position: sticky;
+            top: 0;
+            z-index: 35;
+        }
+        body.dark-theme #portal-topbar { background: #111827; border-color: #1f2937; }
+        body.dark-theme #portal-topbar strong,
+        body.dark-theme #portal-topbar .topbar-title { color: #f1f5f9 !important; }
+        body.dark-theme .cms-surface { background: #111827 !important; border-color: #1f2937 !important; color: #e2e8f0; }
+        body.dark-theme .cms-card { background: #1e293b !important; border-color: #334155 !important; }
+        body.dark-theme .v4-card { background: #1e293b !important; border-color: #334155 !important; color: #e2e8f0; }
+        body.dark-theme .v4-card-head { background: #0f172a !important; border-color: #334155 !important; color: #cbd5e1 !important; }
+        body.dark-theme #global-search-box { background: #111827 !important; border-color: #334155 !important; color: #f1f5f9; }
+        body.dark-theme #global-search-input { background: #0f172a !important; border-color: #334155 !important; color: #f1f5f9; }
+
+        /* Minimal crisp card override inside workspace */
+        #portal-main-container > .tab-panel {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+        }
+
+        /* Force clean dark navy sidebar regardless of light/dark/genz theme */
+        #portal-sidebar #nav-tabs,
+        body.genz-theme #portal-sidebar #nav-tabs,
+        body.dark-theme #portal-sidebar #nav-tabs {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            border-radius: 0 !important;
+            backdrop-filter: none !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 0.2rem !important;
+        }
+        #portal-sidebar .nav-tab,
+        body.genz-theme #portal-sidebar .nav-tab,
+        body.dark-theme #portal-sidebar .nav-tab {
+            background: transparent !important;
+            background-image: none !important;
+            color: #e2e8f0 !important;
+            border: none !important;
+            border-radius: 0.55rem !important;
+            box-shadow: none !important;
+            padding: 0.62rem 0.9rem !important;
+            width: 100% !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.7rem !important;
+            font-size: 0.82rem !important;
+            font-weight: 600 !important;
+            text-align: left !important;
+        }
+        #portal-sidebar .nav-tab i,
+        body.genz-theme #portal-sidebar .nav-tab i,
+        body.dark-theme #portal-sidebar .nav-tab i {
+            color: #94a3b8 !important;
+        }
+        #portal-sidebar .nav-tab:hover,
+        body.genz-theme #portal-sidebar .nav-tab:hover,
+        body.dark-theme #portal-sidebar .nav-tab:hover {
+            background: rgba(255,255,255,0.08) !important;
+            color: #ffffff !important;
+        }
+        #portal-sidebar .nav-tab:hover i,
+        body.genz-theme #portal-sidebar .nav-tab:hover i,
+        body.dark-theme #portal-sidebar .nav-tab:hover i {
+            color: #ffffff !important;
+        }
+        #portal-sidebar .nav-tab.active,
+        body.genz-theme #portal-sidebar .nav-tab.active,
+        body.dark-theme #portal-sidebar .nav-tab.active {
+            background: #1e3a5f !important;
+            background-image: none !important;
+            color: #38bdf8 !important;
+            box-shadow: inset 3px 0 0 #38bdf8 !important;
+        }
+        #portal-sidebar .nav-tab.active i,
+        body.genz-theme #portal-sidebar .nav-tab.active i,
+        body.dark-theme #portal-sidebar .nav-tab.active i {
+            color: #38bdf8 !important;
+        }
+        #portal-sidebar .nav-tab.hidden { display: none !important; }
     </style>
 </head>
 <body class="min-h-screen font-sans antialiased selection:bg-blue-600 selection:text-white">
@@ -245,73 +397,107 @@
     </div>
 
     <!-- ==================== 2. MAIN PORTAL ==================== -->
-    <div id="portal-view" class="hidden max-w-[1380px] mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    <div id="portal-view" class="hidden">
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="portal-sidebar-backdrop" onclick="document.body.classList.remove('sidebar-mobile-open')" class="fixed inset-0 bg-slate-900/50 z-40"></div>
 
-        <!-- Top Navigation Bar -->
-        <header class="cms-surface bg-[#eef2f7]/95 backdrop-blur-md rounded-2xl shadow-soft border border-white/80 px-4 sm:px-6 py-3 mb-6">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-                <button type="button" id="header-logo-wrap" onclick="switchTab('tools')" class="flex items-center shrink-0 cursor-pointer">
-                    <svg width="96" height="38" viewBox="0 0 180 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AKASH Digital TV">
-                        <path d="M112 14C135 5 162 12 167 34C168 38 167 42 166 44C165 25 144 14 112 14Z" fill="#E31E24"/>
-                        <text x="16" y="45" fill="#0088CE" font-family="Inter, sans-serif" font-weight="800" font-style="italic" font-size="33" letter-spacing="-1">AKASH</text>
-                        <text x="72" y="59" fill="#E31E24" font-family="Inter, sans-serif" font-weight="700" font-style="italic" font-size="13">Digital TV</text>
-                    </svg>
-                </button>
+        <div id="portal-shell">
+            <!-- ==================== LEFT DARK NAVY SIDEBAR ==================== -->
+            <aside id="portal-sidebar" aria-label="Portal Sidebar">
+                <div class="px-4 h-[58px] flex items-center gap-2.5 border-b border-white/10 shrink-0">
+                    <button type="button" id="header-logo-wrap" onclick="switchTab('tools')" class="flex items-center gap-2 min-w-0 cursor-pointer">
+                        <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0 font-extrabold text-sm">A</span>
+                        <span class="sb-brand-text text-sm font-extrabold text-white tracking-tight truncate">AKASH Support</span>
+                    </button>
+                </div>
 
-                <nav aria-label="Portal Navigation" class="order-3 lg:order-2 w-full lg:w-auto overflow-x-auto">
-                    <div id="nav-tabs" class="inline-flex items-center bg-[#dfe6f0] p-1.5 rounded-xl border border-[#cfd8e6] min-w-max">
+                <div class="p-3 space-y-1 flex-1">
+                    <p class="sb-section-title text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2.5 pb-1">Menu</p>
+                    <button id="open-dashboard-btn" type="button" onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-tab admin-only hidden">
+                        <i class="fa-solid fa-table-cells-large"></i><span class="sb-label">Dashboard</span>
+                    </button>
+                    <nav id="nav-tabs" aria-label="Portal Navigation" class="space-y-1">
                         <!-- Rendered dynamically from stateConfig.tabs in configured order -->
-                    </div>
-                </nav>
+                    </nav>
+                </div>
 
-                <div class="order-2 lg:order-3 flex items-center gap-2.5">
-                    <div class="flex items-center gap-1.5 mr-1">
+                <div class="p-3 border-t border-white/10 space-y-1 shrink-0">
+                    <button id="open-settings-btn" type="button" title="Admin Control Panel" aria-label="Admin Control Panel"
+                        class="admin-only hidden nav-tab">
+                        <i class="fa-solid fa-sliders"></i><span class="sb-label">Admin CMS</span>
+                    </button>
+                    <button id="sidebar-version-btn" type="button" onclick="checkPortalVersion(true)" class="w-full px-2.5 py-1.5 text-[10px] text-slate-400 hover:text-slate-200 flex items-center gap-2">
+                        <i class="fa-solid fa-code-branch text-[9px]"></i><span class="sb-label">Portal v4.0.1</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- ==================== RIGHT CONTENT COLUMN ==================== -->
+            <div id="portal-content-wrap">
+                <!-- Minimal White Top Bar -->
+                <header id="portal-topbar" class="px-3 sm:px-5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <button id="sidebar-toggle-btn" type="button" title="Toggle Sidebar" aria-label="Toggle Sidebar"
+                            class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors shrink-0">
+                            <i id="sidebar-toggle-icon" class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                        <span class="topbar-title font-extrabold text-sm sm:text-base text-[#0f172a] truncate">Akash Support Desk</span>
+                        <span id="cloud-sync-badge" title="Real-time Cloud Sync Status" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 text-[10px] font-bold shrink-0">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span>Synced</span>
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                        <button id="global-search-open-btn" type="button" title="Quick Search (Ctrl+K)"
+                            class="h-8 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+                            <i class="fa-solid fa-magnifying-glass text-[11px]"></i>
+                            <span class="hidden md:inline">Search</span>
+                            <kbd class="hidden lg:inline px-1 py-0.5 text-[9px] rounded bg-white border border-slate-300 text-slate-500 font-mono">Ctrl+K</kbd>
+                        </button>
                         <button id="header-shift-pill" type="button" onclick="switchTab('shift')" title="Open Shift Timer" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 text-[11px] font-extrabold font-mono hover:opacity-90 transition-opacity whitespace-nowrap">
                             <i class="fa-solid fa-stopwatch text-[10px]"></i>
                             <span id="header-shift-pill-text">09:00:00</span>
                         </button>
-                        <span id="cloud-sync-badge" title="Real-time Cloud Sync Status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 text-[10px] font-bold">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span>Synced</span>
-                        </span>
-                        <button id="profile-edit-btn" type="button" title="Edit my profile" class="flex items-center gap-2 rounded-xl px-2 py-1 hover:bg-slate-200/70 transition-colors">
-                            <img id="header-avatar" alt="Profile" src="https://ui-avatars.com/api/?name=User&background=165ef0&color=fff" class="w-8 h-8 rounded-full object-cover border border-slate-300">
-                            <span class="text-left text-xs sm:text-[13px] font-semibold text-[#475569] leading-tight"><strong id="header-user-name" class="block text-[#1e293b]">User</strong><span>ID: <strong id="header-user-id" class="text-[#1e293b]">20161</strong></span></span>
+                        <button id="portal-refresh-btn" type="button" title="Refresh Portal (Keep Signed In)" aria-label="Refresh Portal" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors"><i id="portal-refresh-icon" class="fa-solid fa-arrows-rotate text-xs"></i></button>
+                        <button id="theme-toggle-btn" type="button" title="Toggle light/dark theme" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center"><i id="theme-toggle-icon" class="fa-solid fa-moon text-xs"></i></button>
+                        <button id="profile-edit-btn" type="button" title="Edit my profile" class="flex items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-slate-100 transition-colors">
+                            <img id="header-avatar" alt="Profile" src="https://ui-avatars.com/api/?name=User&background=165ef0&color=fff" class="w-7 h-7 rounded-full object-cover border border-slate-300">
+                            <span class="hidden sm:block text-left text-[11px] font-semibold text-[#475569] leading-tight">
+                                <strong id="header-user-name" class="block text-[#0f172a] truncate max-w-[120px]">User</strong>
+                                <span class="text-[10px]">ID: <strong id="header-user-id" class="text-[#1e293b]">20161</strong></span>
+                            </span>
                         </button>
-                        <button id="portal-refresh-btn" type="button" title="Refresh Portal (Keep Signed In)" aria-label="Refresh Portal" class="w-9 h-9 rounded-xl bg-[#dfe6f0] hover:bg-[#d2dceb] border border-[#c8d3e3] cms-text-primary flex items-center justify-center transition-colors"><i id="portal-refresh-icon" class="fa-solid fa-arrows-rotate text-sm"></i></button>
-                        <button id="theme-toggle-btn" type="button" title="Toggle light/dark theme" class="w-9 h-9 rounded-xl bg-[#dfe6f0] hover:bg-[#d2dceb] border border-[#c8d3e3] cms-text-primary flex items-center justify-center"><i id="theme-toggle-icon" class="fa-solid fa-moon"></i></button>
-                        <span id="header-role-badge" class="hidden px-2 py-0.5 rounded-md bg-[#165ef0]/15 cms-text-primary text-[10px] font-extrabold uppercase tracking-wider">ADMIN</span>
+                        <span id="header-role-badge" class="hidden md:inline-block px-1.5 py-0.5 rounded bg-[#165ef0]/15 text-[#165ef0] text-[9px] font-extrabold uppercase">ADMIN</span>
+                        <button id="logout-btn" title="Sign Out" aria-label="Logout"
+                            class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-arrow-right-from-bracket text-xs"></i>
+                        </button>
                     </div>
-                    <button id="open-dashboard-btn" type="button" onclick="switchTab('dashboard')" title="Admin Dashboard" aria-label="Admin Dashboard"
-                        class="admin-only hidden w-9 h-9 rounded-xl bg-indigo-100 hover:bg-indigo-200 border border-indigo-200 text-indigo-700 items-center justify-center transition-colors">
-                        <i class="fa-solid fa-gauge-high text-sm"></i>
-                    </button>
-                    <button id="open-settings-btn" title="Admin Control Panel" aria-label="Admin Control Panel"
-                        class="admin-only hidden w-9 h-9 rounded-xl bg-[#dfe6f0] hover:bg-[#d2dceb] border border-[#c8d3e3] cms-text-primary items-center justify-center transition-colors">
-                        <i class="fa-solid fa-gear text-sm"></i>
-                    </button>
-                    <button id="logout-btn" title="Sign Out" aria-label="Logout"
-                        class="w-9 h-9 rounded-xl bg-[#dfe6f0] hover:bg-rose-100 border border-[#c8d3e3] hover:border-rose-200 text-[#475569] hover:text-rose-600 flex items-center justify-center transition-colors">
-                        <i class="fa-solid fa-arrow-right-from-bracket text-sm"></i>
-                    </button>
-                </div>
-            </div>
-        </header>
+                </header>
 
-        <!-- GREEN BREAKING NEWS BAR (ADMIN PUSH) -->
-        <div id="breaking-news-bar" class="hidden mb-5 rounded-xl bg-emerald-600 text-white shadow-md border border-emerald-500/80 overflow-hidden">
-            <div class="flex items-center">
-                <span class="shrink-0 px-3 py-2 bg-emerald-700 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 z-10">
-                    <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span><span>Update</span>
-                </span>
-                <div class="flex-1 overflow-hidden px-3 py-2">
-                    <div id="breaking-news-text" class="text-xs sm:text-sm font-bold"></div>
+                <!-- NEW UPDATE AVAILABLE BANNER -->
+                <div id="update-available-banner" class="hidden bg-indigo-600 text-white px-4 py-2 text-xs font-bold flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-sparkles"></i><span id="update-available-text">A new portal update is available!</span></span>
+                    <button type="button" onclick="location.reload()" class="px-3 py-1 rounded-lg bg-white text-indigo-700 hover:bg-indigo-50 text-[11px] font-extrabold shrink-0">Refresh Now</button>
                 </div>
-                <button type="button" onclick="openSettingsModal('design')" class="admin-only hidden shrink-0 px-2.5 py-2 text-[11px] font-bold bg-emerald-700/80 hover:bg-emerald-800 text-white items-center gap-1" title="Edit Breaking News">
-                    <i class="fa-solid fa-pen"></i>
-                </button>
-            </div>
-        </div>
+
+                <!-- MAIN WORKSPACE -->
+                <div id="portal-main-container" class="flex-1 p-3 sm:p-5 lg:p-6 max-w-[1380px] w-full mx-auto">
+                    <!-- GREEN BREAKING NEWS BAR (ADMIN PUSH) -->
+                    <div id="breaking-news-bar" class="hidden mb-4 rounded-xl bg-emerald-600 text-white border border-emerald-500/80 overflow-hidden">
+                        <div class="flex items-center">
+                            <span class="shrink-0 px-3 py-1.5 bg-emerald-700 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 z-10">
+                                <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span><span>Update</span>
+                            </span>
+                            <div class="flex-1 overflow-hidden px-3 py-1.5">
+                                <div id="breaking-news-text" class="text-xs sm:text-sm font-bold"></div>
+                            </div>
+                            <button type="button" onclick="openSettingsModal('design')" class="admin-only hidden shrink-0 px-2.5 py-1.5 text-[11px] font-bold bg-emerald-700/80 hover:bg-emerald-800 text-white items-center gap-1" title="Edit Breaking News">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                        </div>
+                    </div>
 
         <!-- ==================== TAB 1: TOOLS ==================== -->
         <main id="tab-tools" class="tab-panel grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -732,6 +918,53 @@ CAMPAIGN: 3 WORKING HRS (8-10PM) Based on CMT SHIFT</div>
                     <tbody id="channels-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
                 </table>
             </div>
+            <div id="channel-downgrade-compare" class="mt-6 pt-5 border-t border-slate-200 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-extrabold text-[#0f172a] flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-trend-down text-rose-600"></i>
+                            <span>Package Downgrade Channel Compare</span>
+                        </h3>
+                        <p class="text-[11px] text-[#5b687a]">See exact HD/SD channels a customer will lose when downgrading.</p>
+                    </div>
+                    <button type="button" id="dg-copy-btn" class="px-3 py-1.5 rounded-lg bg-[#165ef0] hover:bg-[#0f4fd4] text-white text-xs font-bold inline-flex items-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i><span>Copy Lost List</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">From Package</label>
+                        <select id="dg-from-pkg" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-xs font-bold"></select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">To Package</label>
+                        <select id="dg-to-pkg" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-xs font-bold"></select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Genre Filter</label>
+                        <select id="dg-genre-filter" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-xs font-semibold"><option value="all">All Genres</option></select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Search Lost Channel</label>
+                        <input type="text" id="dg-search" placeholder="Search name or LCN..." class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-xs">
+                    </div>
+                </div>
+                <div id="dg-summary-pill" class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700"></div>
+                <div class="v4-card rounded-xl border border-slate-200 overflow-x-auto max-h-[280px]">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead class="v4-card-head bg-slate-50 border-b border-slate-200 sticky top-0">
+                            <tr class="text-[11px] font-bold uppercase text-slate-500">
+                                <th class="py-2 px-3">LCN</th>
+                                <th class="py-2 px-3">Lost Channel Name</th>
+                                <th class="py-2 px-3">Quality</th>
+                                <th class="py-2 px-3">Genre</th>
+                                <th class="py-2 px-3">Language</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dg-table-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
         </section>
 
         <!-- ==================== TAB 5: MULTI TV ==================== -->
@@ -886,6 +1119,37 @@ CAMPAIGN: 3 WORKING HRS (8-10PM) Based on CMT SHIFT</div>
                     <div id="after-sales-list" class="divide-y divide-slate-100"></div>
                 </div>
             </div>
+            <!-- SERVICE CHARGE CALCULATOR -->
+            <div id="service-charge-calculator" class="mt-8 pt-6 border-t border-slate-200 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-[#0f172a] flex items-center gap-2">
+                            <i class="fa-solid fa-calculator text-[#165ef0]"></i>
+                            <span>Service Charge Calculator</span>
+                        </h3>
+                        <p class="text-[11px] text-[#5b687a]">Auto-calculates total bill and prevents duplicate Diagnosis (200 Tk) or Delivery (100 Tk) charges.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" id="scc-reset-btn" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">Reset</button>
+                        <button type="button" id="scc-copy-btn" class="px-3 py-1.5 rounded-lg bg-[#165ef0] hover:bg-[#0f4fd4] text-white text-xs font-bold inline-flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i><span>Copy Bill</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <div id="scc-items-grid" class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[340px] overflow-y-auto pr-1"></div>
+                    <div class="v4-card rounded-xl bg-slate-50 border border-slate-200 p-4 flex flex-col justify-between space-y-3">
+                        <div class="space-y-2 text-xs">
+                            <h4 class="font-extrabold uppercase tracking-wider text-slate-600 text-[11px] border-b border-slate-200 pb-1.5">Bill Breakdown</h4>
+                            <div id="scc-breakdown" class="space-y-1.5 text-slate-700"><p class="text-slate-400">Select items to calculate.</p></div>
+                        </div>
+                        <div class="pt-3 border-t border-slate-300 flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase text-slate-600">Total Payable</span>
+                            <span id="scc-total" class="text-2xl font-extrabold text-[#165ef0]">BDT 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- ==================== TAB 8: SHIFT & BREAK TIMER ==================== -->
@@ -1023,6 +1287,10 @@ CAMPAIGN: 3 WORKING HRS (8-10PM) Based on CMT SHIFT</div>
                             <span class="flex items-center gap-2"><i class="fa-solid fa-users"></i><span>Team Group</span></span>
                             <span id="chat-unread-group" class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-extrabold">0</span>
                         </button>
+                        <button type="button" id="chat-room-friends-btn" data-room="friends" class="admin-only hidden mt-1.5 w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition-colors">
+                            <span class="flex items-center gap-2"><i class="fa-solid fa-user-secret"></i><span>Friends (5m Link)</span></span>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-600 text-white font-extrabold">ADMIN</span>
+                        </button>
                     </div>
                     <div class="pt-2 border-t border-slate-200 flex-1">
                         <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748b] px-2 mb-1.5">Direct Messages</p>
@@ -1062,6 +1330,20 @@ CAMPAIGN: 3 WORKING HRS (8-10PM) Based on CMT SHIFT</div>
                         <input type="text" id="chat-edit-input" maxlength="1000" class="flex-1 px-2.5 py-1.5 rounded-lg bg-white border border-amber-300 text-xs font-medium focus:outline-none focus:border-amber-500">
                         <button type="button" id="chat-edit-save-btn" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold">Save</button>
                         <button type="button" id="chat-edit-cancel-btn" class="px-2 py-1.5 rounded-lg bg-slate-200 text-slate-700 font-bold">Cancel</button>
+                    </div>
+
+                    <!-- ADMIN FRIENDS SECRET LINK BAR -->
+                    <div id="friends-link-bar" class="hidden mb-2 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="min-w-0 flex-1">
+                            <p class="font-extrabold text-emerald-800 flex items-center gap-1.5">
+                                <i class="fa-solid fa-link"></i><span>Secret Guest Link (5-min auto-clear, Esc×2 hides)</span>
+                            </p>
+                            <p id="friends-secret-url" class="text-[11px] font-mono text-emerald-700 truncate">Run UPDATE-V4.sql to activate secret link</p>
+                        </div>
+                        <div class="flex gap-1.5 shrink-0">
+                            <button type="button" id="friends-copy-link-btn" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">Copy Link</button>
+                            <button type="button" id="friends-rotate-link-btn" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px]">New Link</button>
+                        </div>
                     </div>
 
                     <!-- REPLY BAR -->
@@ -1129,16 +1411,31 @@ CAMPAIGN: 3 WORKING HRS (8-10PM) Based on CMT SHIFT</div>
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl p-5 border border-[#cfd8e6] space-y-3">
-                <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#334155]">Quick Admin Actions</h3>
-                <div class="flex flex-wrap gap-2">
-                    <button type="button" onclick="openSettingsModal('users')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-[#0f172a] inline-flex items-center gap-1.5"><i class="fa-solid fa-users text-[#165ef0]"></i>Users</button>
-                    <button type="button" onclick="openSettingsModal('design')" class="px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-xs font-bold text-emerald-800 inline-flex items-center gap-1.5"><i class="fa-solid fa-bullhorn"></i>Breaking News</button>
-                    <button type="button" onclick="openSettingsModal('channels')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-[#0f172a] inline-flex items-center gap-1.5"><i class="fa-solid fa-tv text-indigo-600"></i>Channels</button>
-                    <button type="button" onclick="openSettingsModal('checklist')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-[#0f172a] inline-flex items-center gap-1.5"><i class="fa-solid fa-list-check text-rose-600"></i>SR Checklist</button>
-                    <button type="button" onclick="openSettingsModal('products')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-[#0f172a] inline-flex items-center gap-1.5"><i class="fa-solid fa-box text-amber-600"></i>Products</button>
-                    <button type="button" onclick="openSettingsModal('support')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-[#0f172a] inline-flex items-center gap-1.5"><i class="fa-solid fa-headset text-sky-600"></i>Support &amp; Warranty</button>
-                    <button type="button" onclick="openSettingsModal('tools')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-[#0f172a] inline-flex items-center gap-1.5"><i class="fa-solid fa-satellite-dish text-violet-600"></i>Skew &amp; Tools</button>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="v4-card bg-white rounded-xl border border-slate-200 overflow-hidden">
+                    <div class="v4-card-head px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#334155]">Quick Admin Actions</h3>
+                        <span class="text-[10px] font-bold text-[#165ef0]">CMS Shortcuts</span>
+                    </div>
+                    <div class="p-4 flex flex-wrap gap-2">
+                        <button type="button" onclick="openSettingsModal('users')" class="px-3 py-1.5 rounded-lg bg-[#165ef0] hover:bg-[#0f4fd4] text-white text-xs font-bold inline-flex items-center gap-1.5"><i class="fa-solid fa-users"></i>Users &amp; Chat Access</button>
+                        <button type="button" onclick="openSettingsModal('design')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5"><i class="fa-solid fa-bullhorn"></i>Breaking News</button>
+                        <button type="button" onclick="openSettingsModal('channels')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-[#0f172a] inline-flex items-center gap-1.5"><i class="fa-solid fa-tv text-indigo-600"></i>Channels</button>
+                        <button type="button" onclick="openSettingsModal('checklist')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-[#0f172a] inline-flex items-center gap-1.5"><i class="fa-solid fa-list-check text-rose-600"></i>SR Checklist</button>
+                        <button type="button" onclick="openSettingsModal('products')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-[#0f172a] inline-flex items-center gap-1.5"><i class="fa-solid fa-box text-amber-600"></i>Products</button>
+                        <button type="button" onclick="openSettingsModal('support')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-[#0f172a] inline-flex items-center gap-1.5"><i class="fa-solid fa-headset text-sky-600"></i>Support &amp; Warranty</button>
+                        <button type="button" onclick="openSettingsModal('tools')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-[#0f172a] inline-flex items-center gap-1.5"><i class="fa-solid fa-satellite-dish text-violet-600"></i>Skew &amp; Tools</button>
+                    </div>
+                </div>
+                <div class="v4-card bg-white rounded-xl border border-slate-200 overflow-hidden">
+                    <div class="v4-card-head px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#334155]">Breaking News Preview</h3>
+                        <button type="button" onclick="openSettingsModal('design')" class="text-[11px] font-bold text-emerald-700 hover:underline">Edit →</button>
+                    </div>
+                    <div class="p-4 text-xs text-[#334155] space-y-2">
+                        <p id="dash-bn-preview" class="font-semibold leading-relaxed">No active breaking news.</p>
+                        <p class="text-[11px] text-slate-400">Push instant updates to the green bar across all agents.</p>
+                    </div>
                 </div>
             </div>
 
@@ -1171,6 +1468,9 @@ CAMPAIGN: 3 WORKING HRS (8-10PM) Based on CMT SHIFT</div>
                 <i class="fa-solid fa-xmark"></i>
             </button>
             <img id="chat-image-modal-img" src="" alt="Screenshot" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain" onclick="event.stopPropagation()">
+        </div>
+                </div>
+            </div>
         </div>
 
     </div>
@@ -1264,6 +1564,7 @@ CAMPAIGN: 3 WORKING HRS (8-10PM) Based on CMT SHIFT</div>
                                         <th class="py-2.5 px-4">Name</th>
                                         <th class="py-2.5 px-4">Access Role</th>
                                         <th class="py-2.5 px-4">Account</th>
+                                        <th class="py-2.5 px-4">Team Chat</th>
                                         <th class="py-2.5 px-4 text-right">Actions</th>
                                     </tr>
                                 </thead>
@@ -2096,6 +2397,21 @@ CAMPAIGN: 3 WORKING HRS (8-10PM) Based on CMT SHIFT</div>
         </div>
     </div>
 
+    <!-- ==================== GLOBAL QUICK SEARCH MODAL (CTRL+K) ==================== -->
+    <div id="global-search-modal" class="fixed inset-0 z-[80] hidden items-start justify-center pt-16 p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div id="global-search-box" class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-xl overflow-hidden">
+            <div class="p-3 border-b border-slate-200 flex items-center gap-2.5">
+                <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
+                <input type="text" id="global-search-input" autocomplete="off" placeholder="Search channels, products, error codes, SR categories, skew..."
+                    class="flex-1 px-2 py-1.5 text-sm font-medium bg-transparent focus:outline-none">
+                <button type="button" id="global-search-close-btn" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-bold">ESC</button>
+            </div>
+            <div id="global-search-results" class="max-h-[60vh] overflow-y-auto divide-y divide-slate-100 p-2 text-xs">
+                <p class="text-center text-slate-400 py-8">Start typing to search across the entire portal...</p>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== PACKAGE FREE MONTH POPUP MODAL ==================== -->
     <div id="free-month-popup" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" onclick="closeFreeMonthPopup()">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-emerald-400 text-center space-y-3" onclick="event.stopPropagation()">
@@ -2703,7 +3019,7 @@ CAMPAIGN: 3 WORKING HRS (8-10PM) Based on CMT SHIFT</div>
             if (!authData.user) return;
             let profile = null;
             const resFull = await supabase.from('profiles')
-                .select('id,email,user_code,full_name,role,avatar_url,is_approved,account_status').eq('id', authData.user.id).single();
+                .select('id,email,user_code,full_name,role,avatar_url,is_approved,account_status,can_use_chat').eq('id', authData.user.id).single();
             if (resFull.error) {
                 const resFallback = await supabase.from('profiles')
                     .select('id,email,user_code,full_name,role,avatar_url').eq('id', authData.user.id).single();
@@ -2718,7 +3034,8 @@ CAMPAIGN: 3 WORKING HRS (8-10PM) Based on CMT SHIFT</div>
                 role: profile.role,
                 email: profile.email,
                 authId: profile.id,
-                avatarUrl: profile.avatar_url || ''
+                avatarUrl: profile.avatar_url || '',
+                canUseChat: profile.role === 'admin' || profile.can_use_chat === true
             };
             cloudReady = true;
             await refreshAllCloudState();
@@ -2761,7 +3078,7 @@ CAMPAIGN: 3 WORKING HRS (8-10PM) Based on CMT SHIFT</div>
 
         async function loadProfilesForAdmin() {
             if (!isCurrentUserAdmin()) return [currentSessionUser];
-            let res = await supabase.from('profiles').select('id,email,user_code,full_name,role,is_approved,account_status').order('user_code');
+            let res = await supabase.from('profiles').select('id,email,user_code,full_name,role,is_approved,account_status,can_use_chat').order('user_code');
             if (res.error) {
                 res = await supabase.from('profiles').select('id,email,user_code,full_name,role').order('user_code');
                 if (res.error) throw res.error;
@@ -2773,7 +3090,8 @@ CAMPAIGN: 3 WORKING HRS (8-10PM) Based on CMT SHIFT</div>
                 role: p.role,
                 email: p.email,
                 isApproved: p.is_approved !== false && p.account_status !== 'pending',
-                status: p.account_status || (p.is_approved === false ? 'pending' : 'approved')
+                status: p.account_status || (p.is_approved === false ? 'pending' : 'approved'),
+                canUseChat: p.role === 'admin' || p.can_use_chat === true
             }));
         }
 
@@ -3003,12 +3321,13 @@ CAMPAIGN: 3 WORKING HRS (8-10PM) Based on CMT SHIFT</div>
 
             navWrap.innerHTML = orderedKeys.map(key => {
                 const t = cfg.tabs[key];
+                const allowed = key !== 'chat' || hasChatAccess();
                 const isActive = key === currentActive;
                 const iconCls = NAV_TAB_ICONS[key] || 'fa-layer-group';
-                const badgeHtml = key === 'chat' ? '<span id="nav-chat-unread-badge" class="hidden ml-0.5 px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-extrabold leading-tight">0</span>' : '';
-                return `<button data-tab="${key}" class="nav-tab ${t.enabled ? '' : 'hidden'} ${isActive ? 'active cms-btn-primary bg-[#165ef0] text-white shadow-sm' : 'text-[#334155] hover:text-[#111827]'} flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold transition-all whitespace-nowrap">
-                    <i class="fa-solid ${iconCls} ${isActive ? '' : 'text-[#5b687a]'}"></i>
-                    <span id="nav-label-${key}">${esc(t.label)}</span>${badgeHtml}
+                const badgeHtml = key === 'chat' ? '<span id="nav-chat-unread-badge" class="hidden ml-auto px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-extrabold leading-tight">0</span>' : '';
+                return `<button data-tab="${key}" class="nav-tab ${(t.enabled && allowed) ? '' : 'hidden'} ${isActive ? 'active' : ''}">
+                    <i class="fa-solid ${iconCls}"></i>
+                    <span id="nav-label-${key}" class="sb-label">${esc(t.label)}</span>${badgeHtml}
                 </button>`;
             }).join('');
 
@@ -3026,20 +3345,23 @@ CAMPAIGN: 3 WORKING HRS (8-10PM) Based on CMT SHIFT</div>
             document.querySelectorAll('.nav-tab').forEach(tab => {
                 const icon = tab.querySelector('i');
                 if (tab.dataset.tab === tabName) {
-                    tab.classList.add('active', 'cms-btn-primary', 'bg-[#165ef0]', 'text-white', 'shadow-sm');
-                    tab.classList.remove('text-[#334155]');
+                    tab.classList.add('active');
+                    tab.classList.remove('cms-btn-primary', 'bg-[#165ef0]', 'text-white', 'shadow-sm', 'text-[#334155]');
                     if (icon) icon.classList.remove('text-[#5b687a]');
                 } else {
-                    tab.classList.remove('active', 'cms-btn-primary', 'bg-[#165ef0]', 'text-white', 'shadow-sm');
-                    tab.classList.add('text-[#334155]');
-                    if (icon) icon.classList.add('text-[#5b687a]');
+                    tab.classList.remove('active', 'cms-btn-primary', 'bg-[#165ef0]', 'text-white', 'shadow-sm', 'text-[#334155]');
+                    if (icon) icon.classList.remove('text-[#5b687a]');
                 }
             });
             document.querySelectorAll('.tab-panel').forEach(panel => {
                 panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
             });
+            if (tabName === 'chat' && !hasChatAccess()) { showToast('Access Restricted', 'Team Chat is enabled only for selected users.'); return; }
+            document.body.classList.remove('sidebar-mobile-open');
             if (tabName === 'chat') { loadTeamMessages(); markActiveRoomSeen(); }
-            if (tabName === 'dashboard') loadAdminDashboard();
+            if (tabName === 'dashboard') { loadAdminDashboard(); updateDashBnPreview(); }
+            if (tabName === 'channels') renderDowngradeCompare();
+            if (tabName === 'support') renderServiceChargeCalculator();
         };
 
         function applyPortalConfig() {
@@ -4068,17 +4390,25 @@ CAMPAIGN: 3 WORKING HRS (8-10PM) Based on CMT SHIFT</div>
         function renderUsersTable() {
             const users = getUsers();
             document.getElementById('user-count-badge').textContent = `${users.length} Active`;
-            document.getElementById('users-table-body').innerHTML = users.map(u => `
+            document.getElementById('users-table-body').innerHTML = users.map(u => {
+                const isAdm = u.role === 'admin';
+                const chatOn = isAdm || Boolean(u.canUseChat);
+                const chatBtn = isAdm
+                    ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-700 text-[11px] font-bold">Always On</span>`
+                    : `<button type="button" onclick="toggleUserChatAccess('${esc(u.authId || '')}', ${!chatOn})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${chatOn ? 'bg-emerald-100 hover:bg-emerald-200 text-emerald-700' : 'bg-slate-200 hover:bg-slate-300 text-slate-600'}">${chatOn ? 'Allowed' : 'Off'}</button>`;
+                return `
                 <tr class="hover:bg-slate-50">
                     <td class="py-3 px-4 font-bold text-[#0f172a]">${esc(u.id)}</td>
                     <td class="py-3 px-4 font-medium text-[#334155]">${esc(u.name)}</td>
-                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold uppercase ${u.role === 'admin' ? 'bg-blue-100 text-[#165ef0]' : 'bg-slate-100 text-slate-600'}">${u.role === 'admin' ? 'Admin' : 'Regular User'}</span></td>
+                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold uppercase ${isAdm ? 'bg-blue-100 text-[#165ef0]' : 'bg-slate-100 text-slate-600'}">${isAdm ? 'Admin' : 'Regular User'}</span></td>
                     <td class="py-3 px-4 font-mono text-xs text-[#475569]">${esc(u.email || '—')}</td>
+                    <td class="py-3 px-4">${chatBtn}</td>
                     <td class="py-3 px-4 text-right space-x-1.5">
                         <button type="button" onclick="startEditUser('${esc(u.id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold"><i class="fa-solid fa-pen mr-1"></i>Edit</button>
                         ${u.id !== '20161' ? `<button type="button" onclick="deleteUser('${esc(u.id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>` : ''}
                     </td>
-                </tr>`).join('');
+                </tr>`;
+            }).join('');
         }
         window.startEditUser = function (userId) {
             const user = getUsers().find(u => u.id === userId);
@@ -6237,6 +6567,27 @@ CAMPAIGN: 3 WORKING HRS (8-10PM) Based on CMT SHIFT</div>
             if (!msg && !chatPendingImageData) return;
             const btn = document.getElementById('chat-send-btn');
             btn.disabled = true;
+            if (activeChatRoom === 'friends') {
+                try {
+                    if (!friendsRoomCode) await loadFriendsRoomCode();
+                    if (!msg) return;
+                    const { error } = await supabase.rpc('guest_chat_send', {
+                        p_room: friendsRoomCode,
+                        p_nickname: currentSessionUser.name || 'Admin',
+                        p_message: msg,
+                        p_role: 'admin'
+                    });
+                    if (error) throw error;
+                    input.value = '';
+                    await fetchFriendsMessages();
+                } catch (err) {
+                    showToast('Send Failed', err.message || 'Please run UPDATE-V4.sql first.');
+                } finally {
+                    btn.disabled = false;
+                }
+                return;
+            }
+            if (!hasChatAccess()) { btn.disabled = false; return; }
             try {
                 const payload = {
                     user_id: currentSessionUser.authId,
@@ -6640,6 +6991,384 @@ CAMPAIGN: 3 WORKING HRS (8-10PM) Based on CMT SHIFT</div>
             }
         }
         document.getElementById('dash-refresh-btn')?.addEventListener('click', loadAdminDashboard);
+
+
+        // ==================== V4 MODULES ====================
+        const PORTAL_VERSION = '4.0.1';
+
+        function hasChatAccess() {
+            return Boolean(currentSessionUser && (currentSessionUser.role === 'admin' || currentSessionUser.canUseChat === true));
+        }
+
+        window.toggleUserChatAccess = async (authId, nextAllowed) => {
+            if (!isCurrentUserAdmin() || !authId) return;
+            try {
+                const { error } = await supabase.rpc('admin_set_chat_access', { p_user_id: authId, p_allowed: Boolean(nextAllowed) });
+                if (error) throw error;
+                const u = stateUsers.find(x => x.authId === authId);
+                if (u) u.canUseChat = Boolean(nextAllowed);
+                renderUsersTable();
+                showToast('Updated', `Team Chat access ${nextAllowed ? 'enabled' : 'disabled'}.`);
+            } catch (err) {
+                showToast('Update Failed', err.message || 'Please run UPDATE-V4.sql in Supabase first.');
+            }
+        };
+
+        // Sidebar collapse (desktop) & drawer (mobile)
+        const sbBtn = document.getElementById('sidebar-toggle-btn');
+        const sbIcon = document.getElementById('sidebar-toggle-icon');
+        if (localStorage.getItem('akash-sb-collapsed') === '1' && window.innerWidth >= 1024) {
+            document.body.classList.add('sidebar-collapsed');
+            if (sbIcon) sbIcon.className = 'fa-solid fa-chevron-right text-xs';
+        }
+        sbBtn?.addEventListener('click', () => {
+            if (window.innerWidth < 1024) {
+                document.body.classList.toggle('sidebar-mobile-open');
+            } else {
+                const col = document.body.classList.toggle('sidebar-collapsed');
+                localStorage.setItem('akash-sb-collapsed', col ? '1' : '0');
+                if (sbIcon) sbIcon.className = col ? 'fa-solid fa-chevron-right text-xs' : 'fa-solid fa-chevron-left text-xs';
+            }
+        });
+
+        // Dashboard Breaking News preview
+        function updateDashBnPreview() {
+            const el = document.getElementById('dash-bn-preview');
+            if (!el) return;
+            const bn = stateConfig?.breakingNews || {};
+            el.textContent = (bn.enabled && bn.text) ? bn.text : 'No active breaking news.';
+        }
+
+        // Auto-Update Banner (version.json check)
+        window.checkPortalVersion = async (manual = false) => {
+            try {
+                const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data?.version && data.version !== PORTAL_VERSION) {
+                    const banner = document.getElementById('update-available-banner');
+                    const txt = document.getElementById('update-available-text');
+                    if (txt) txt.textContent = `New update available (v${data.version}) — Refresh to get the latest changes.`;
+                    banner?.classList.remove('hidden');
+                } else if (manual) {
+                    showToast('Up to Date', `You are running Portal v${PORTAL_VERSION}.`);
+                }
+            } catch (_) {}
+        };
+        setTimeout(() => checkPortalVersion(false), 4000);
+        setInterval(() => checkPortalVersion(false), 5 * 60 * 1000);
+
+        // ==================== CHANNEL DOWNGRADE COMPARE ====================
+        function populateDowngradeSelects() {
+            const chs = (getCmsPages().channels?.items || []).filter(c => c.enabled !== false);
+            const pkgs = [...new Set(chs.flatMap(c => Array.isArray(c.packages) ? c.packages : []).filter(Boolean))];
+            const genres = [...new Set(chs.map(c => c.genre).filter(Boolean))].sort();
+            const fSel = document.getElementById('dg-from-pkg');
+            const tSel = document.getElementById('dg-to-pkg');
+            const gSel = document.getElementById('dg-genre-filter');
+            if (!fSel || !tSel || !gSel) return;
+            const pf = fSel.value, pt = tSel.value, pg = gSel.value;
+            fSel.innerHTML = pkgs.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+            tSel.innerHTML = pkgs.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+            gSel.innerHTML = `<option value="all">All Genres</option>` + genres.map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join('');
+            fSel.value = pkgs.includes(pf) ? pf : (pkgs.find(p => /standard/i.test(p)) || pkgs[0] || '');
+            tSel.value = pkgs.includes(pt) ? pt : (pkgs.find(p => /lite plus/i.test(p)) || pkgs[1] || pkgs[0] || '');
+            gSel.value = genres.includes(pg) ? pg : 'all';
+        }
+        let lastLostChannels = [];
+        function renderDowngradeCompare() {
+            populateDowngradeSelects();
+            const fromPkg = document.getElementById('dg-from-pkg')?.value || '';
+            const toPkg = document.getElementById('dg-to-pkg')?.value || '';
+            const genre = document.getElementById('dg-genre-filter')?.value || 'all';
+            const q = (document.getElementById('dg-search')?.value || '').trim().toLowerCase();
+            const chs = (getCmsPages().channels?.items || []).filter(c => c.enabled !== false);
+            const allLost = chs.filter(c => {
+                const ps = Array.isArray(c.packages) ? c.packages : [];
+                return fromPkg && toPkg && fromPkg !== toPkg && ps.includes(fromPkg) && !ps.includes(toPkg);
+            });
+            lastLostChannels = allLost;
+            const hd = allLost.filter(c => (c.quality || '').toUpperCase() === 'HD').length;
+            const sd = allLost.filter(c => (c.quality || '').toUpperCase() === 'SD').length;
+            const pill = document.getElementById('dg-summary-pill');
+            if (pill) {
+                pill.textContent = fromPkg === toPkg
+                    ? 'Select two different packages to compare.'
+                    : `Downgrading ${fromPkg} → ${toPkg}: Customer loses ${allLost.length} channels (HD: ${hd} | SD: ${sd})`;
+            }
+            const filtered = allLost.filter(c => {
+                if (genre !== 'all' && c.genre !== genre) return false;
+                if (q && !`${c.lcn} ${c.name} ${c.genre} ${c.language}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+            const tbody = document.getElementById('dg-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = filtered.map(c => `
+                <tr class="hover:bg-rose-50/40">
+                    <td class="py-2 px-3 font-mono font-bold text-slate-600">${esc(c.lcn)}</td>
+                    <td class="py-2 px-3 font-bold text-[#0f172a]">${esc(c.name)}</td>
+                    <td class="py-2 px-3"><span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold ${(c.quality || '').toUpperCase() === 'HD' ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-200 text-slate-700'}">${esc(c.quality || 'SD')}</span></td>
+                    <td class="py-2 px-3 text-slate-600">${esc(c.genre || '—')}</td>
+                    <td class="py-2 px-3 text-slate-600">${esc(c.language || '—')}</td>
+                </tr>`).join('') || `<tr><td colspan="5" class="py-6 text-center text-slate-400">No lost channels match.</td></tr>`;
+        }
+        ['dg-from-pkg','dg-to-pkg','dg-genre-filter'].forEach(id => document.getElementById(id)?.addEventListener('change', renderDowngradeCompare));
+        document.getElementById('dg-search')?.addEventListener('input', renderDowngradeCompare);
+        document.getElementById('dg-copy-btn')?.addEventListener('click', async () => {
+            const f = document.getElementById('dg-from-pkg')?.value || '';
+            const t = document.getElementById('dg-to-pkg')?.value || '';
+            const hd = lastLostChannels.filter(c => (c.quality || '').toUpperCase() === 'HD').length;
+            const sd = lastLostChannels.filter(c => (c.quality || '').toUpperCase() === 'SD').length;
+            const out = `Downgrade ${f} -> ${t}\nTotal Lost: ${lastLostChannels.length} Channels (HD: ${hd}, SD: ${sd})\n` +
+                lastLostChannels.map(c => `- [${c.lcn}] ${c.name} (${c.quality || 'SD'})`).join('\n');
+            await copyToClipboard(out, 'Downgrade lost channel list copied!');
+        });
+
+        // ==================== SERVICE CHARGE CALCULATOR ====================
+        const SCC_CATALOG = [
+            { id: 'dish', name: 'Dish Antenna (with accessories)', price: 1100, fee: 'install', unit: 'set' },
+            { id: 'hd_stb', name: 'HD STB (New)', price: 3949, fee: 'diagnosis', unit: 'pc' },
+            { id: 'hd_swap', name: 'HD STB (Swap)', price: 3399, fee: 'diagnosis', unit: 'pc' },
+            { id: 'basic_stb', name: 'Basic STB (New)', price: 3949, fee: 'diagnosis', unit: 'pc' },
+            { id: 'lnb_300', name: 'LNB (BDT 300)', price: 300, fee: 'diagnosis', unit: 'pc' },
+            { id: 'lnb_550', name: 'LNB (BDT 550)', price: 550, fee: 'diagnosis', unit: 'pc' },
+            { id: 'lnb_1000', name: 'LNB (BDT 1,000)', price: 1000, fee: 'diagnosis', unit: 'pc' },
+            { id: 'clamp', name: 'LNB Clamp Holder', price: 200, fee: 'diagnosis', unit: 'pc' },
+            { id: 'rg6', name: 'RG6 Cable (per meter)', price: 35, fee: 'diagnosis', unit: 'm' },
+            { id: 'conn', name: 'Connector (per pair)', price: 50, fee: 'diagnosis', unit: 'pair' },
+            { id: 'mdu', name: 'MDU Switch', price: 1200, fee: 'diagnosis', unit: 'pc' },
+            { id: 'pole', name: 'Pole Supporter', price: 150, fee: 'diagnosis', unit: 'pc' },
+            { id: 'av', name: 'AV Cable', price: 80, fee: 'delivery', unit: 'pc' },
+            { id: 'hdmi', name: 'HDMI Cable', price: 150, fee: 'delivery', unit: 'pc' },
+            { id: 'psu', name: 'PSU / Adapter', price: 450, fee: 'delivery', unit: 'pc' },
+            { id: 'remote', name: 'Remote', price: 200, fee: 'delivery', unit: 'pc' },
+            { id: 'uremote', name: 'Universal Remote', price: 380, fee: 'delivery', unit: 'pc' },
+            { id: 'reloc_diff', name: 'Relocation (Different Premises)', price: 1000, fee: 'none', unit: 'job' },
+            { id: 'reloc_same', name: 'Relocation (Same Premise)', price: 600, fee: 'none', unit: 'job' },
+            { id: 'decomm', name: 'Decommission / De-installation', price: 400, fee: 'none', unit: 'job' },
+            { id: 'be1', name: 'Error bE1 / Short Circuit', price: 200, fee: 'none', unit: 'job' }
+        ];
+        const sccQty = {};
+        function renderServiceChargeCalculator() {
+            const grid = document.getElementById('scc-items-grid');
+            if (!grid) return;
+            grid.innerHTML = SCC_CATALOG.map(it => {
+                const q = sccQty[it.id] || 0;
+                return `<div class="v4-card rounded-xl border ${q > 0 ? 'border-[#165ef0] bg-blue-50/40' : 'border-slate-200 bg-white'} px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0">
+                        <p class="font-bold text-[#0f172a] truncate">${esc(it.name)}</p>
+                        <p class="text-[11px] text-slate-500">BDT ${it.price.toLocaleString()} / ${it.unit}</p>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="sccAdj('${it.id}', -1)" class="w-6 h-6 rounded bg-slate-200 hover:bg-slate-300 font-bold">-</button>
+                        <span class="w-6 text-center font-extrabold">${q}</span>
+                        <button type="button" onclick="sccAdj('${it.id}', 1)" class="w-6 h-6 rounded bg-[#165ef0] text-white font-bold">+</button>
+                    </div>
+                </div>`;
+            }).join('');
+            let sub = 0, needDiag = false, needDeliv = false, needInstall = false;
+            const lines = [];
+            SCC_CATALOG.forEach(it => {
+                const q = sccQty[it.id] || 0;
+                if (q <= 0) return;
+                const amt = q * it.price;
+                sub += amt;
+                if (it.fee === 'diagnosis') needDiag = true;
+                if (it.fee === 'delivery') needDeliv = true;
+                if (it.fee === 'install') needInstall = true;
+                lines.push(`<div class="flex justify-between gap-2"><span>${esc(it.name)} × ${q}</span><strong>BDT ${amt.toLocaleString()}</strong></div>`);
+            });
+            let fees = 0;
+            if (needInstall) { fees += 600; lines.push(`<div class="flex justify-between gap-2 text-amber-700"><span>Installation Charge (once)</span><strong>BDT 600</strong></div>`); }
+            if (needDiag) { fees += 200; lines.push(`<div class="flex justify-between gap-2 text-amber-700"><span>Diagnosis Charge (once)</span><strong>BDT 200</strong></div>`); }
+            if (needDeliv && !needDiag && !needInstall) { fees += 100; lines.push(`<div class="flex justify-between gap-2 text-amber-700"><span>Delivery Charge (once)</span><strong>BDT 100</strong></div>`); }
+            const total = sub + fees;
+            document.getElementById('scc-breakdown').innerHTML = lines.join('') || '<p class="text-slate-400">Select items to calculate.</p>';
+            document.getElementById('scc-total').textContent = `BDT ${total.toLocaleString()}`;
+        }
+        window.sccAdj = (id, delta) => {
+            sccQty[id] = Math.max(0, (sccQty[id] || 0) + delta);
+            renderServiceChargeCalculator();
+        };
+        document.getElementById('scc-reset-btn')?.addEventListener('click', () => {
+            Object.keys(sccQty).forEach(k => delete sccQty[k]);
+            renderServiceChargeCalculator();
+        });
+        document.getElementById('scc-copy-btn')?.addEventListener('click', async () => {
+            const parts = [];
+            let sub = 0, needDiag = false, needDeliv = false, needInstall = false;
+            SCC_CATALOG.forEach(it => {
+                const q = sccQty[it.id] || 0;
+                if (q <= 0) return;
+                const amt = q * it.price; sub += amt;
+                if (it.fee === 'diagnosis') needDiag = true;
+                if (it.fee === 'delivery') needDeliv = true;
+                if (it.fee === 'install') needInstall = true;
+                parts.push(`- ${it.name} x${q}: BDT ${amt.toLocaleString()}`);
+            });
+            if (!parts.length) return showToast('Empty', 'Select at least one item first.');
+            let fees = 0;
+            if (needInstall) { fees += 600; parts.push(`- Installation Charge: BDT 600`); }
+            if (needDiag) { fees += 200; parts.push(`- Diagnosis Charge: BDT 200`); }
+            if (needDeliv && !needDiag && !needInstall) { fees += 100; parts.push(`- Delivery Charge: BDT 100`); }
+            parts.push(`Total Payable: BDT ${(sub + fees).toLocaleString()}`);
+            await copyToClipboard(parts.join('\n'), 'Service charge breakdown copied!');
+        });
+
+        // ==================== GLOBAL QUICK SEARCH (CTRL+K) ====================
+        const gsModal = document.getElementById('global-search-modal');
+        const gsInput = document.getElementById('global-search-input');
+        const gsResults = document.getElementById('global-search-results');
+        function openGlobalSearch() {
+            if (!gsModal) return;
+            gsModal.classList.remove('hidden'); gsModal.classList.add('flex');
+            if (gsInput) { gsInput.value = ''; gsInput.focus(); }
+            renderGlobalSearch('');
+        }
+        function closeGlobalSearch() {
+            if (!gsModal) return;
+            gsModal.classList.add('hidden'); gsModal.classList.remove('flex');
+        }
+        function renderGlobalSearch(raw) {
+            if (!gsResults) return;
+            const q = raw.trim().toLowerCase();
+            if (!q) { gsResults.innerHTML = '<p class="text-center text-slate-400 py-8">Start typing to search Channels, Products, Error Codes, SR Categories, or Skew...</p>'; return; }
+            const cms = getCmsPages();
+            const hits = [];
+            (cms.channels?.items || []).forEach(c => {
+                if (`${c.lcn} ${c.name} ${c.genre}`.toLowerCase().includes(q)) hits.push({ tab: 'channels', badge: 'Channel', title: `[${c.lcn}] ${c.name}`, sub: `${c.quality || ''} • ${c.genre || ''}` });
+            });
+            (cms.products?.items || []).forEach(p => {
+                if (`${p.name} ${p.price} ${p.specs}`.toLowerCase().includes(q)) hits.push({ tab: 'products', badge: 'Product', title: p.name, sub: p.price });
+            });
+            (cms.support?.items || []).forEach(s => {
+                if (`${s.code} ${s.title} ${s.troubleshooting}`.toLowerCase().includes(q)) hits.push({ tab: 'support', badge: 'Support', title: `${s.code}: ${s.title}`, sub: (s.troubleshooting || '').slice(0, 70) });
+            });
+            (cms.support?.afterSales?.items || []).forEach(a => {
+                if (`${a.name} ${a.charge}`.toLowerCase().includes(q)) hits.push({ tab: 'support', badge: 'Charge', title: a.name, sub: a.charge });
+            });
+            (getChecklistConfig()?.categories || []).forEach(c => {
+                if (`${c.name || c.title || ''}`.toLowerCase().includes(q)) hits.push({ tab: 'tools', badge: 'SR', title: c.name || c.title, sub: 'SR Checklist Category' });
+            });
+            (cms.multitv?.skewChecker?.items || []).forEach(s => {
+                if (`${s.tp} ${s.ts} ${s.channel || s.name || ''}`.toLowerCase().includes(q)) hits.push({ tab: cms.multitv?.skewChecker?.targetTab || 'multitv', badge: 'Skew', title: `${s.tp || ''} ${s.ts || ''}`, sub: s.channel || s.name || '' });
+            });
+            gsResults.innerHTML = hits.slice(0, 25).map(h => `
+                <button type="button" onclick="switchTab('${esc(h.tab)}'); closeGlobalSearch();" class="w-full text-left px-3 py-2.5 hover:bg-slate-100 rounded-lg flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="font-bold text-[#0f172a] truncate">${esc(h.title)}</p>
+                        <p class="text-[11px] text-slate-500 truncate">${esc(h.sub)}</p>
+                    </div>
+                    <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold shrink-0">${esc(h.badge)}</span>
+                </button>`).join('') || '<p class="text-center text-slate-400 py-8">No matching results found.</p>';
+        }
+        window.closeGlobalSearch = closeGlobalSearch;
+        document.getElementById('global-search-open-btn')?.addEventListener('click', openGlobalSearch);
+        document.getElementById('global-search-close-btn')?.addEventListener('click', closeGlobalSearch);
+        gsModal?.addEventListener('click', e => { if (e.target === gsModal) closeGlobalSearch(); });
+        gsInput?.addEventListener('input', () => renderGlobalSearch(gsInput.value));
+
+        // Esc×2 Quick-Switch Boss Key + Ctrl+K
+        let lastEscTs = 0;
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault(); openGlobalSearch(); return;
+            }
+            if (e.key === 'Escape') {
+                if (gsModal && !gsModal.classList.contains('hidden')) { closeGlobalSearch(); return; }
+                const now = Date.now();
+                if (now - lastEscTs < 500) {
+                    if (activeChatRoom === 'friends') activeChatRoom = 'group';
+                    document.getElementById('friends-link-bar')?.classList.add('hidden');
+                    switchTab('tools');
+                }
+                lastEscTs = now;
+            }
+        });
+
+        // ==================== ADMIN FRIENDS SECRET LINK (5-MIN AUTO-CLEAR) ====================
+        let friendsRoomCode = '';
+        let friendsPollTimer = null;
+        async function loadFriendsRoomCode() {
+            if (!isCurrentUserAdmin() || !cloudReady) return '';
+            try {
+                const { data, error } = await supabase.rpc('guest_chat_get_room');
+                if (error) throw error;
+                friendsRoomCode = data || '';
+                const url = `${window.location.origin}${window.location.pathname.replace(/index\.html$/i, '')}chat.html?room=${friendsRoomCode}`;
+                const el = document.getElementById('friends-secret-url');
+                if (el) el.textContent = url;
+                return friendsRoomCode;
+            } catch (err) {
+                const el = document.getElementById('friends-secret-url');
+                if (el) el.textContent = 'Run UPDATE-V4.sql in Supabase SQL Editor to activate.';
+                return '';
+            }
+        }
+        async function fetchFriendsMessages() {
+            if (activeChatRoom !== 'friends' || !friendsRoomCode) return;
+            try {
+                const { data, error } = await supabase.rpc('guest_chat_fetch', { p_room: friendsRoomCode });
+                if (error) return;
+                const box = document.getElementById('chat-messages-box');
+                if (!box) return;
+                const list = data || [];
+                if (!list.length) {
+                    box.innerHTML = '<p class="text-center text-xs text-slate-400 py-10">No active guest messages (auto-clears after 5 minutes).</p>';
+                    return;
+                }
+                box.innerHTML = list.map(m => {
+                    const isAdm = m.sender_role === 'admin';
+                    const leftSec = Math.max(0, Math.ceil((5 * 60 * 1000 - (Date.now() - new Date(m.created_at).getTime())) / 1000));
+                    const leftTxt = `${Math.floor(leftSec / 60)}:${String(leftSec % 60).padStart(2, '0')}`;
+                    return `<div class="flex flex-col ${isAdm ? 'items-end' : 'items-start'}">
+                        <div class="text-[10px] text-slate-400 px-1 mb-0.5"><strong class="${isAdm ? 'text-indigo-600' : 'text-emerald-700'}">${esc(m.nickname)}</strong> • expires in ${leftTxt}</div>
+                        <div class="max-w-[80%] px-3.5 py-2 rounded-2xl text-xs sm:text-sm ${isAdm ? 'bg-indigo-600 text-white' : 'bg-emerald-100 text-emerald-950'}">${esc(m.message)}</div>
+                    </div>`;
+                }).join('');
+                box.scrollTop = box.scrollHeight;
+            } catch (_) {}
+        }
+        document.getElementById('chat-room-friends-btn')?.addEventListener('click', async () => {
+            if (!isCurrentUserAdmin()) return;
+            activeChatRoom = 'friends';
+            document.getElementById('friends-link-bar')?.classList.remove('hidden');
+            document.getElementById('chat-active-title').textContent = 'Friends Private Chat (5m)';
+            await loadFriendsRoomCode();
+            await fetchFriendsMessages();
+            if (friendsPollTimer) clearInterval(friendsPollTimer);
+            friendsPollTimer = setInterval(fetchFriendsMessages, 3000);
+        });
+        document.getElementById('chat-room-group-btn')?.addEventListener('click', () => {
+            document.getElementById('friends-link-bar')?.classList.add('hidden');
+            if (friendsPollTimer) { clearInterval(friendsPollTimer); friendsPollTimer = null; }
+        });
+        document.getElementById('friends-copy-link-btn')?.addEventListener('click', async () => {
+            const url = document.getElementById('friends-secret-url')?.textContent || '';
+            if (!url.includes('chat.html?room=')) return showToast('Not Ready', 'Run UPDATE-V4.sql first.');
+            await copyToClipboard(url, 'Secret Friends chat link copied!');
+        });
+        document.getElementById('friends-rotate-link-btn')?.addEventListener('click', async () => {
+            if (!isCurrentUserAdmin()) return;
+            try {
+                const { data, error } = await supabase.rpc('guest_chat_rotate_room');
+                if (error) throw error;
+                friendsRoomCode = data || '';
+                const url = `${window.location.origin}${window.location.pathname.replace(/index\.html$/i, '')}chat.html?room=${friendsRoomCode}`;
+                document.getElementById('friends-secret-url').textContent = url;
+                await fetchFriendsMessages();
+                showToast('New Link Ready', 'Old link killed & messages cleared.');
+            } catch (err) {
+                showToast('Rotate Failed', err.message || 'Run UPDATE-V4.sql first.');
+            }
+        });
+
+        // Initial render of V4 widgets
+        setTimeout(() => {
+            try { renderDowngradeCompare(); } catch (_) {}
+            try { renderServiceChargeCalculator(); } catch (_) {}
+            try { updateDashBnPreview(); } catch (_) {}
+        }, 300);
 
         // --- 11. INITIALIZATION ---
         window.addEventListener('DOMContentLoaded', async () => {
